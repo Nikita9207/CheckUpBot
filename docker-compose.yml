@@ -1,0 +1,14 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - REFERENCE_FILE=/app/data/reference_values.xlsx
+      - TEMP_DIR=/tmp/blood-bot
+      - DEBUG=false
+    volumes:
+      - ./data:/app/data:ro
